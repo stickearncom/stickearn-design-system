@@ -2,7 +2,6 @@
   "name": "@stickearn/tokens",
   "version": "0.0.0",
   "type": "module",
-  "private": true,
   "exports": {
     "./theme.css": "./theme.css",
     "./tokens.json": "./tokens.json",
@@ -49,5 +48,14 @@
   },
   "devDependencies": {
     "typescript": "~6.0.2"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stickearncom/stickearn-design-system.git"
+  },
+  "homepage": "https://github.com/stickearncom/stickearn-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/stickearncom/stickearn-design-system/issues"
   }
 }
