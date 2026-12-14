@@ -1,0 +1,416 @@
+{
+  "$comment": "Every token set in packages/tokens/theme.css or in a brands/*/brand.css has one class here. `pnpm check:classification` fails if one is missing or stale, or if a token is set in the wrong file. Rules and reasons: docs/TOKEN-CLASSIFICATION.md. An optional `next` field names a planned rename that is not done yet.",
+  "classes": {
+    "palette": "Raw brand colours. Name and value belong to one brand. Brand file only. Not used by components.",
+    "semantic-color": "Name is shared by all brands. Value is set per brand, in light and dark. Part of the brand contract.",
+    "axis-font": "Font family. Value is set per brand. Part of the brand contract.",
+    "axis-radius": "Corner radius. Value is set per brand. Part of the brand contract.",
+    "axis-density": "Spacing, control size and icon size. Value is set per brand. Part of the brand contract.",
+    "constant": "Same value for every brand. Set in theme.css. Not set by brands.",
+    "derived": "Computed from other tokens. Set in theme.css. Not set by brands.",
+    "playlog-only": "Exists only because of the Playlog product or brand. Not part of the contract."
+  },
+  "tokens": {
+    "--pl-dark-blue": {
+      "class": "palette"
+    },
+    "--pl-dark-blue-80": {
+      "class": "palette"
+    },
+    "--pl-dark-blue-60": {
+      "class": "palette"
+    },
+    "--pl-dark-blue-40": {
+      "class": "palette"
+    },
+    "--pl-dark-blue-10": {
+      "class": "palette"
+    },
+    "--pl-green": {
+      "class": "palette"
+    },
+    "--pl-green-80": {
+      "class": "palette"
+    },
+    "--pl-green-60": {
+      "class": "palette"
+    },
+    "--pl-green-40": {
+      "class": "palette"
+    },
+    "--pl-green-20": {
+      "class": "palette"
+    },
+    "--pl-blue": {
+      "class": "palette"
+    },
+    "--pl-blue-80": {
+      "class": "palette"
+    },
+    "--pl-blue-60": {
+      "class": "palette"
+    },
+    "--pl-blue-40": {
+      "class": "palette"
+    },
+    "--pl-blue-20": {
+      "class": "palette"
+    },
+    "--pl-light-grey": {
+      "class": "palette"
+    },
+    "--pl-teal": {
+      "class": "palette"
+    },
+    "--pl-red": {
+      "class": "palette"
+    },
+    "--pl-orange": {
+      "class": "palette"
+    },
+    "--pl-purple": {
+      "class": "palette"
+    },
+    "--pl-yellow": {
+      "class": "palette"
+    },
+    "--pl-line-roadside": {
+      "class": "playlog-only"
+    },
+    "--pl-line-transit": {
+      "class": "playlog-only"
+    },
+    "--pl-line-place-based": {
+      "class": "playlog-only"
+    },
+    "--pl-line-ambience": {
+      "class": "playlog-only"
+    },
+    "--radius": {
+      "class": "axis-radius"
+    },
+    "--ds-radius-0": {
+      "class": "axis-radius"
+    },
+    "--ds-radius-sm": {
+      "class": "axis-radius"
+    },
+    "--ds-radius-md": {
+      "class": "axis-radius"
+    },
+    "--ds-radius-lg": {
+      "class": "axis-radius"
+    },
+    "--ds-radius-full": {
+      "class": "axis-radius"
+    },
+    "--ds-space-1": {
+      "class": "axis-density"
+    },
+    "--ds-space-2": {
+      "class": "axis-density"
+    },
+    "--ds-space-3": {
+      "class": "axis-density"
+    },
+    "--ds-space-4": {
+      "class": "axis-density"
+    },
+    "--ds-space-5": {
+      "class": "axis-density"
+    },
+    "--ds-space-6": {
+      "class": "axis-density"
+    },
+    "--ds-space-7": {
+      "class": "axis-density"
+    },
+    "--ds-space-8": {
+      "class": "axis-density"
+    },
+    "--ds-space-9": {
+      "class": "axis-density"
+    },
+    "--pl-logo-min-digital": {
+      "class": "playlog-only"
+    },
+    "--ds-control-height": {
+      "class": "axis-density"
+    },
+    "--ds-control-height-sm": {
+      "class": "axis-density"
+    },
+    "--ds-icon-size": {
+      "class": "axis-density"
+    },
+    "--ds-content-max": {
+      "class": "constant"
+    },
+    "--ds-sidebar-width": {
+      "class": "constant"
+    },
+    "--ds-border-width": {
+      "class": "constant"
+    },
+    "--ds-checkbox-border-width": {
+      "class": "constant"
+    },
+    "--ds-focus-ring-width": {
+      "class": "constant"
+    },
+    "--ds-focus-ring-offset": {
+      "class": "constant"
+    },
+    "--ds-ring-separator-width": {
+      "class": "constant"
+    },
+    "--ds-opacity-disabled": {
+      "class": "constant"
+    },
+    "--ds-duration-fast": {
+      "class": "constant"
+    },
+    "--ds-duration-slow": {
+      "class": "constant"
+    },
+    "--background": {
+      "class": "semantic-color"
+    },
+    "--card": {
+      "class": "semantic-color"
+    },
+    "--muted": {
+      "class": "semantic-color"
+    },
+    "--popover": {
+      "class": "semantic-color"
+    },
+    "--ds-surface-brand": {
+      "class": "semantic-color"
+    },
+    "--ds-surface-accent": {
+      "class": "semantic-color"
+    },
+    "--accent": {
+      "class": "semantic-color"
+    },
+    "--ds-surface-selected": {
+      "class": "semantic-color"
+    },
+    "--foreground": {
+      "class": "semantic-color"
+    },
+    "--accent-foreground": {
+      "class": "semantic-color"
+    },
+    "--muted-foreground": {
+      "class": "semantic-color"
+    },
+    "--ds-ink-on-brand": {
+      "class": "semantic-color"
+    },
+    "--ds-ink-on-brand-accent": {
+      "class": "semantic-color"
+    },
+    "--ds-ink-on-accent": {
+      "class": "semantic-color"
+    },
+    "--ds-link": {
+      "class": "semantic-color"
+    },
+    "--border": {
+      "class": "semantic-color"
+    },
+    "--input": {
+      "class": "semantic-color"
+    },
+    "--ring": {
+      "class": "semantic-color"
+    },
+    "--primary": {
+      "class": "semantic-color"
+    },
+    "--ds-primary-hover": {
+      "class": "semantic-color"
+    },
+    "--ds-destructive-hover": {
+      "class": "derived"
+    },
+    "--primary-foreground": {
+      "class": "semantic-color"
+    },
+    "--ds-brand-accent": {
+      "class": "semantic-color"
+    },
+    "--ds-success": {
+      "class": "semantic-color"
+    },
+    "--ds-success-text": {
+      "class": "semantic-color"
+    },
+    "--ds-success-surface": {
+      "class": "semantic-color"
+    },
+    "--ds-warning": {
+      "class": "semantic-color"
+    },
+    "--ds-warning-text": {
+      "class": "semantic-color"
+    },
+    "--ds-warning-surface": {
+      "class": "semantic-color"
+    },
+    "--ds-danger": {
+      "class": "semantic-color"
+    },
+    "--destructive": {
+      "class": "semantic-color"
+    },
+    "--destructive-foreground": {
+      "class": "semantic-color"
+    },
+    "--ds-danger-text": {
+      "class": "semantic-color"
+    },
+    "--ds-danger-surface": {
+      "class": "semantic-color"
+    },
+    "--ds-info": {
+      "class": "semantic-color"
+    },
+    "--ds-info-text": {
+      "class": "semantic-color"
+    },
+    "--ds-info-surface": {
+      "class": "semantic-color"
+    },
+    "--chart-1": {
+      "class": "semantic-color"
+    },
+    "--chart-2": {
+      "class": "semantic-color"
+    },
+    "--chart-3": {
+      "class": "semantic-color"
+    },
+    "--chart-4": {
+      "class": "semantic-color"
+    },
+    "--chart-5": {
+      "class": "semantic-color"
+    },
+    "--ds-chart-6": {
+      "class": "semantic-color"
+    },
+    "--ds-chart-7": {
+      "class": "semantic-color"
+    },
+    "--ds-chart-8": {
+      "class": "semantic-color"
+    },
+    "--ds-chart-grid": {
+      "class": "semantic-color"
+    },
+    "--ds-syntax-keyword": {
+      "class": "semantic-color"
+    },
+    "--ds-syntax-string": {
+      "class": "semantic-color"
+    },
+    "--ds-syntax-number": {
+      "class": "semantic-color"
+    },
+    "--ds-syntax-comment": {
+      "class": "semantic-color"
+    },
+    "--pl-line-label": {
+      "class": "playlog-only"
+    },
+    "--pl-line-divider": {
+      "class": "playlog-only"
+    },
+    "--card-foreground": {
+      "class": "semantic-color"
+    },
+    "--popover-foreground": {
+      "class": "semantic-color"
+    },
+    "--secondary": {
+      "class": "semantic-color"
+    },
+    "--secondary-foreground": {
+      "class": "semantic-color"
+    },
+    "--sidebar": {
+      "class": "semantic-color"
+    },
+    "--sidebar-foreground": {
+      "class": "semantic-color"
+    },
+    "--sidebar-primary": {
+      "class": "semantic-color"
+    },
+    "--sidebar-primary-foreground": {
+      "class": "semantic-color"
+    },
+    "--sidebar-accent": {
+      "class": "semantic-color"
+    },
+    "--sidebar-accent-foreground": {
+      "class": "semantic-color"
+    },
+    "--sidebar-border": {
+      "class": "semantic-color"
+    },
+    "--sidebar-ring": {
+      "class": "semantic-color"
+    },
+    "--ds-ink-heading": {
+      "class": "semantic-color"
+    },
+    "--ds-shadow-overlay": {
+      "class": "semantic-color"
+    },
+    "--ds-scrim": {
+      "class": "semantic-color"
+    },
+    "--pl-shadow-offset": {
+      "class": "playlog-only"
+    },
+    "--ds-font-sans": {
+      "class": "axis-font"
+    },
+    "--ds-font-logo": {
+      "class": "axis-font"
+    },
+    "--ds-font-mono": {
+      "class": "axis-font"
+    },
+    "--ds-font-heading": {
+      "class": "axis-font"
+    },
+    "--ds-spacing": {
+      "class": "axis-density"
+    }
+  },
+  "patterns": [
+    {
+      "match": "^--(color|font|radius)-",
+      "class": "alias",
+      "note": "Tailwind name for a variable. Must point to a classified variable."
+    },
+    {
+      "match": "^--spacing$",
+      "class": "alias",
+      "note": "Tailwind spacing unit. Every spacing utility (p-4, h-10, gap-2, size-5) is a multiple of it."
+    },
+    {
+      "match": "^--text-line-",
+      "class": "playlog-only"
+    },
+    {
+      "match": "^--text-",
+      "class": "constant"
+    }
+  ]
+}

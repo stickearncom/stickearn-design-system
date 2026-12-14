@@ -1,0 +1,10 @@
+Copyright (c) 2026 Stickearn. All rights reserved.
+
+This software and its source code are proprietary to Stickearn. The code may be
+visible to others, for example in a published npm package, but that does not
+grant any license. You may not copy, modify, distribute or use it, except as
+Stickearn allows in writing.
+
+NOTE FOR MAINTAINERS: this is the safe default (package.json has "license":
+"UNLICENSED"). If the team decides to open-source the library, replace this file
+with the chosen license (for example MIT) and update "license" in package.json.

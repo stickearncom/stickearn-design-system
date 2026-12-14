@@ -1,0 +1,41 @@
+name: Component or token request
+description: Ask for a new component, a new variant, or a new token
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need, and for which screen or product?
+      description: Describe the user problem first, then the component you think solves it.
+    validations:
+      required: true
+  - type: input
+    id: figma
+    attributes:
+      label: Figma link
+      description: The design for it, if it exists.
+  - type: textarea
+    id: existing
+    attributes:
+      label: What did you try with the existing components?
+      description: Check Storybook first. Often a composition of existing parts is enough.
+    validations:
+      required: true
+  - type: dropdown
+    id: brands
+    attributes:
+      label: Needed by
+      multiple: true
+      options:
+        - Playlog
+        - Another Stickearn product (name it above)
+        - All products
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I looked for it in Storybook and in the open issues
+          required: true

@@ -1,0 +1,53 @@
+{
+  "name": "@stickearn/tokens",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./theme.css": "./theme.css",
+    "./tokens.json": "./tokens.json",
+    "./icons/icon-data": "./icons/icon-data.ts",
+    "./icons/extra-icons": "./icons/extra-icons.ts",
+    "./token-classification.json": "./token-classification.json",
+    "./brands/*/brand.css": "./brands/*/brand.css",
+    "./brand-contract.json": "./brand-contract.json"
+  },
+  "files": [
+    "dist",
+    "theme.css",
+    "tokens.json",
+    "token-classification.json",
+    "brand-contract.json",
+    "brands/playlog",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      "./theme.css": "./theme.css",
+      "./tokens.json": "./tokens.json",
+      "./token-classification.json": "./token-classification.json",
+      "./brand-contract.json": "./brand-contract.json",
+      "./brands/playlog/brand.css": "./brands/playlog/brand.css",
+      "./icons/icon-data": {
+        "types": "./dist/icons/icon-data.d.ts",
+        "import": "./dist/icons/icon-data.js"
+      },
+      "./icons/extra-icons": {
+        "types": "./dist/icons/extra-icons.d.ts",
+        "import": "./dist/icons/extra-icons.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.2"
+  }
+}

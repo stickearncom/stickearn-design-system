@@ -1,0 +1,171 @@
+/* Test brand. Not a real product. It exists to prove that a brand can change colour, font, radius and density
+ * without a component change, and to give Storybook a second brand to switch to.
+ * Colours are Playlog's with blues turned to purple and greens to orange (status colours and neutrals unchanged).
+ * Font: system serif. Radius: rounder. Density: compact (a spacing step of 0.2rem instead of 0.25rem).
+ * Not for production use. Keep it out of the published package (docs/RELEASING.md, Phase 2 checklist).
+ */
+
+[data-brand="test"] {
+  /* Font */
+  --ds-font-sans: ui-serif, Georgia, "Times New Roman", serif;
+  --ds-font-logo: ui-serif, Georgia, "Times New Roman", serif;
+  --ds-font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --ds-font-heading: var(--ds-font-sans);
+
+  /* Radius: --radius is the shadcn base. Per-size values feed Tailwind rounded-* in ../../theme.css */
+  --radius: 8px;
+  --ds-radius-0: 0px;
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 16px;
+  --ds-radius-full: 999px;
+
+  /* Density: spacing, control and icon sizes */
+  --ds-spacing: 0.2rem; /* compact: 20% less than Playlog */ /* one Tailwind spacing step: p-4, h-10, gap-2 and size-5 are multiples of it */
+  --ds-space-1: calc(var(--ds-spacing) * 1);
+  --ds-space-2: calc(var(--ds-spacing) * 2);
+  --ds-space-3: calc(var(--ds-spacing) * 3);
+  --ds-space-4: calc(var(--ds-spacing) * 4);
+  --ds-space-5: calc(var(--ds-spacing) * 6);
+  --ds-space-6: calc(var(--ds-spacing) * 8);
+  --ds-space-7: calc(var(--ds-spacing) * 12);
+  --ds-space-8: calc(var(--ds-spacing) * 16);
+  --ds-space-9: calc(var(--ds-spacing) * 24);
+  --ds-control-height: calc(var(--ds-spacing) * 10);
+  --ds-control-height-sm: calc(var(--ds-spacing) * 8);
+  --ds-icon-size: calc(var(--ds-spacing) * 5);
+
+  /* Colours, light */
+  --background: #faf9f6;
+  --card: #ffffff;
+  --muted: #f3f2ee;
+  --popover: #ffffff;
+  --ds-surface-brand: #55009f;
+  --ds-surface-accent: #f19336;
+  --accent: #f4eefa;
+  --ds-surface-selected: #eddbfd;
+  --foreground: #282828;
+  --accent-foreground: #55009f;
+  --muted-foreground: #606060;
+  --ds-ink-on-brand: #ffffff;
+  --ds-ink-on-brand-accent: #f19336;
+  --ds-ink-on-accent: #55009f;
+  --ds-link: #55009f;
+  --border: #e5e3dd;
+  --input: #7c7c7c;
+  --ring: #55009f;
+  --primary: #55009f;
+  --ds-primary-hover: #7733b2;
+  --primary-foreground: #ffffff;
+  --ds-brand-accent: #f19336;
+  --ds-success: #009990;
+  --ds-success-text: #00726b;
+  --ds-success-surface: #e3f6f4;
+  --ds-warning: #fe7743;
+  --ds-warning-text: #a8451d;
+  --ds-warning-surface: #fff1ea;
+  --ds-danger: #dc4648;
+  --destructive: #b3262a;
+  --destructive-foreground: #ffffff;
+  --ds-danger-text: #b3262a;
+  --ds-danger-surface: #fdeced;
+  --ds-info: #004d9f;
+  --ds-info-text: #004d9f;
+  --ds-info-surface: #eef4fa;
+  --chart-1: #55009f;
+  --chart-2: #f19336;
+  --chart-3: #a54af4;
+  --chart-4: #994c00;
+  --chart-5: #fe7743;
+  --ds-chart-6: #b771e5;
+  --ds-chart-7: #dc4648;
+  --ds-chart-8: #bb99d9;
+  --ds-chart-grid: #e5e3dd;
+  --ds-syntax-keyword: #55009f;
+  --ds-syntax-string: #723900;
+  --ds-syntax-number: #a8451d;
+  --ds-syntax-comment: #606060;
+  --card-foreground: #282828;
+  --popover-foreground: #282828;
+  --secondary: #f4eefa;
+  --secondary-foreground: #55009f;
+  --sidebar: #f3f2ee;
+  --sidebar-foreground: #282828;
+  --sidebar-primary: #55009f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eddbfd;
+  --sidebar-accent-foreground: #55009f;
+  --sidebar-border: #e5e3dd;
+  --sidebar-ring: #55009f;
+  --ds-ink-heading: #55009f;
+  --ds-shadow-overlay: 0 8px 24px 0 rgba(0, 77, 159, 0.14);
+  --ds-scrim: rgba(0, 77, 159, 0.24);
+}
+
+.dark [data-brand="test"],
+[data-brand="test"].dark {
+  --background: #200636;
+  --card: #2b0b47;
+  --muted: #25083e;
+  --popover: #38125a;
+  --ds-surface-brand: #55009f;
+  --ds-surface-accent: #f19336;
+  --accent: #411766;
+  --ds-surface-selected: #4d1d77;
+  --foreground: #faf9f6;
+  --accent-foreground: #ffffff;
+  --muted-foreground: #bb99d9;
+  --ds-ink-on-brand: #ffffff;
+  --ds-ink-on-brand-accent: #f19336;
+  --ds-ink-on-accent: #55009f;
+  --ds-link: #c58cf7;
+  --border: #461f68;
+  --input: #9966c5;
+  --ring: #f19336;
+  --primary: #f19336;
+  --ds-primary-hover: #f4a95e;
+  --primary-foreground: #55009f;
+  --ds-brand-accent: #f19336;
+  --ds-success: #36f1cd;
+  --ds-success-text: #5ef4d7;
+  --ds-success-surface: #0c3a46;
+  --ds-warning: #fe7743;
+  --ds-warning-text: #ffa27c;
+  --ds-warning-surface: #3b2a2c;
+  --ds-danger: #ff7a7c;
+  --destructive: #ff7a7c;
+  --destructive-foreground: #2a0709;
+  --ds-danger-text: #ff9a9b;
+  --ds-danger-surface: #3d2233;
+  --ds-info: #4ab3f4;
+  --ds-info-text: #92d1f8;
+  --ds-info-surface: #0f2f58;
+  --chart-1: #a54af4;
+  --chart-2: #f19336;
+  --chart-3: #c892f8;
+  --chart-4: #c26100;
+  --chart-5: #fe7743;
+  --ds-chart-6: #c99bec;
+  --ds-chart-7: #ff7a7c;
+  --ds-chart-8: #9966c5;
+  --ds-chart-grid: #461f68;
+  --ds-syntax-keyword: #c892f8;
+  --ds-syntax-string: #f4a95e;
+  --ds-syntax-number: #ffa27c;
+  --ds-syntax-comment: #bb99d9;
+  --card-foreground: #faf9f6;
+  --popover-foreground: #faf9f6;
+  --secondary: #411766;
+  --secondary-foreground: #ffffff;
+  --sidebar: #25083e;
+  --sidebar-foreground: #faf9f6;
+  --sidebar-primary: #f19336;
+  --sidebar-primary-foreground: #55009f;
+  --sidebar-accent: #4d1d77;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #461f68;
+  --sidebar-ring: #f19336;
+  --ds-ink-heading: #ffffff;
+  --ds-shadow-overlay: 0 8px 24px 0 rgba(0, 0, 0, 0.45);
+  --ds-scrim: rgba(0, 0, 0, 0.6);
+}

@@ -1,0 +1,219 @@
+/* Playlog brand.
+ * Everything here is a brand value: palette, colours (light and dark), font, radius, density.
+ * Shared names, constants and the type scale are in ../../theme.css.
+ * Which token belongs where: ../../token-classification.json (rules: docs/TOKEN-CLASSIFICATION.md).
+ * Values as data: ../../tokens.json. Mapping to shadcn names: docs/brand/BRAND.md.
+ *
+ * Scope: Playlog is the default brand (it applies when no data-brand is set, at zero specificity).
+ * Set data-brand="playlog" on <html> or on any element to apply it there. Dark mode uses the .dark class.
+ * NOTE: shadcn's --accent is the hover fill (Playlog surface-hover). Playlog Green is --ds-brand-accent.
+ * Font files live next to this file in ./fonts/. Relative URLs, so a bundler (Vite, webpack) copies them.
+ */
+
+@font-face { font-family: "Reddit Sans"; src: url("./fonts/RedditSans-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Reddit Sans"; src: url("./fonts/RedditSans-Variable-Italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Funnel Display"; src: url("./fonts/FunnelDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Funnel Display"; src: url("./fonts/FunnelDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Reddit Mono"; src: url("./fonts/RedditMono-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+
+:where(:root),
+[data-brand="playlog"] {
+  /* Palette (theme-invariant). Not used by components. */
+  --pl-dark-blue: #004d9f;
+  --pl-dark-blue-80: #3371b2;
+  --pl-dark-blue-60: #6694c5;
+  --pl-dark-blue-40: #99b8d9;
+  --pl-dark-blue-10: #eef4fa;
+  --pl-green: #36f1cd;
+  --pl-green-80: #5ef4d7;
+  --pl-green-60: #86f7e1;
+  --pl-green-40: #aff9eb;
+  --pl-green-20: #d7fcf5;
+  --pl-blue: #4ab3f4;
+  --pl-blue-80: #6ec2f6;
+  --pl-blue-60: #92d1f8;
+  --pl-blue-40: #b7e1fb;
+  --pl-blue-20: #dbf0fd;
+  --pl-light-grey: #faf9f6;
+  --pl-teal: #009990;
+  --pl-red: #dc4648;
+  --pl-orange: #fe7743;
+  --pl-purple: #b771e5;
+  --pl-yellow: #fff8a1;
+
+  /* Playlog only: media lines, logo size, offset shadow. Not part of the brand contract. */
+  --pl-line-roadside: var(--pl-teal);
+  --pl-line-transit: var(--pl-orange);
+  --pl-line-place-based: var(--pl-red);
+  --pl-line-ambience: var(--pl-purple);
+  --pl-logo-min-digital: 25px;
+  --pl-line-label: #3551a4;
+  --pl-line-divider: #aaaaaa;
+  --pl-shadow-offset: 8px 8px 0 0 #36f1cd;
+
+  /* Font */
+  --ds-font-sans: "Reddit Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-font-logo: "Funnel Display", "Reddit Sans", system-ui, sans-serif;
+  --ds-font-mono: "Reddit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ds-font-heading: var(--ds-font-sans);
+
+  /* Radius: --radius is the shadcn base. Per-size values feed Tailwind rounded-* in ../../theme.css */
+  --radius: 4px;
+  --ds-radius-0: 0px;
+  --ds-radius-sm: 2px;
+  --ds-radius-md: 4px;
+  --ds-radius-lg: 8px;
+  --ds-radius-full: 999px;
+
+  /* Density: spacing, control and icon sizes */
+  --ds-spacing: 0.25rem; /* one Tailwind spacing step: p-4, h-10, gap-2 and size-5 are multiples of it */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-space-7: 48px;
+  --ds-space-8: 64px;
+  --ds-space-9: 96px;
+  --ds-control-height: 40px;
+  --ds-control-height-sm: 32px;
+  --ds-icon-size: 20px;
+
+  /* Colours, light */
+  --background: #faf9f6;
+  --card: #ffffff;
+  --muted: #f3f2ee;
+  --popover: #ffffff;
+  --ds-surface-brand: #004d9f;
+  --ds-surface-accent: #36f1cd;
+  --accent: #eef4fa;
+  --ds-surface-selected: #dbf0fd;
+  --foreground: #282828;
+  --accent-foreground: #004d9f;
+  --muted-foreground: #606060;
+  --ds-ink-on-brand: #ffffff;
+  --ds-ink-on-brand-accent: #36f1cd;
+  --ds-ink-on-accent: #004d9f;
+  --ds-link: #004d9f;
+  --border: #e5e3dd;
+  --input: #7c7c7c;
+  --ring: #004d9f;
+  --primary: #004d9f;
+  --ds-primary-hover: #3371b2;
+  --primary-foreground: #ffffff;
+  --ds-brand-accent: #36f1cd;
+  --ds-success: #009990;
+  --ds-success-text: #00726b;
+  --ds-success-surface: #e3f6f4;
+  --ds-warning: #fe7743;
+  --ds-warning-text: #a8451d;
+  --ds-warning-surface: #fff1ea;
+  --ds-danger: #dc4648;
+  --destructive: #b3262a;
+  --destructive-foreground: #ffffff;
+  --ds-danger-text: #b3262a;
+  --ds-danger-surface: #fdeced;
+  --ds-info: #004d9f;
+  --ds-info-text: #004d9f;
+  --ds-info-surface: #eef4fa;
+  --chart-1: #004d9f;
+  --chart-2: #36f1cd;
+  --chart-3: #4ab3f4;
+  --chart-4: #009990;
+  --chart-5: #fe7743;
+  --ds-chart-6: #b771e5;
+  --ds-chart-7: #dc4648;
+  --ds-chart-8: #99b8d9;
+  --ds-chart-grid: #e5e3dd;
+  --ds-syntax-keyword: #004d9f;
+  --ds-syntax-string: #00726b;
+  --ds-syntax-number: #a8451d;
+  --ds-syntax-comment: #606060;
+  --card-foreground: #282828;
+  --popover-foreground: #282828;
+  --secondary: #eef4fa;
+  --secondary-foreground: #004d9f;
+  --sidebar: #f3f2ee;
+  --sidebar-foreground: #282828;
+  --sidebar-primary: #004d9f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dbf0fd;
+  --sidebar-accent-foreground: #004d9f;
+  --sidebar-border: #e5e3dd;
+  --sidebar-ring: #004d9f;
+  --ds-ink-heading: #004d9f;
+  --ds-shadow-overlay: 0 8px 24px 0 rgba(0, 77, 159, 0.14);
+  --ds-scrim: rgba(0, 77, 159, 0.24);
+}
+
+:where(:root.dark),
+.dark [data-brand="playlog"],
+[data-brand="playlog"].dark {
+  --background: #061a36;
+  --card: #0b2547;
+  --muted: #081f3e;
+  --popover: #12305a;
+  --ds-surface-brand: #004d9f;
+  --ds-surface-accent: #36f1cd;
+  --accent: #173866;
+  --ds-surface-selected: #1d4377;
+  --foreground: #faf9f6;
+  --accent-foreground: #ffffff;
+  --muted-foreground: #99b8d9;
+  --ds-ink-on-brand: #ffffff;
+  --ds-ink-on-brand-accent: #36f1cd;
+  --ds-ink-on-accent: #004d9f;
+  --ds-link: #4ab3f4;
+  --border: #1f3d68;
+  --input: #6694c5;
+  --ring: #36f1cd;
+  --primary: #36f1cd;
+  --ds-primary-hover: #5ef4d7;
+  --primary-foreground: #004d9f;
+  --ds-brand-accent: #36f1cd;
+  --ds-success: #36f1cd;
+  --ds-success-text: #5ef4d7;
+  --ds-success-surface: #0c3a46;
+  --ds-warning: #fe7743;
+  --ds-warning-text: #ffa27c;
+  --ds-warning-surface: #3b2a2c;
+  --ds-danger: #ff7a7c;
+  --destructive: #ff7a7c;
+  --destructive-foreground: #2a0709;
+  --ds-danger-text: #ff9a9b;
+  --ds-danger-surface: #3d2233;
+  --ds-info: #4ab3f4;
+  --ds-info-text: #92d1f8;
+  --ds-info-surface: #0f2f58;
+  --chart-1: #4ab3f4;
+  --chart-2: #36f1cd;
+  --chart-3: #92d1f8;
+  --chart-4: #00c2b6;
+  --chart-5: #fe7743;
+  --ds-chart-6: #c99bec;
+  --ds-chart-7: #ff7a7c;
+  --ds-chart-8: #6694c5;
+  --ds-chart-grid: #1f3d68;
+  --ds-syntax-keyword: #92d1f8;
+  --ds-syntax-string: #5ef4d7;
+  --ds-syntax-number: #ffa27c;
+  --ds-syntax-comment: #99b8d9;
+  --pl-line-label: #ffffff;
+  --pl-line-divider: #aaaaaa;
+  --card-foreground: #faf9f6;
+  --popover-foreground: #faf9f6;
+  --secondary: #173866;
+  --secondary-foreground: #ffffff;
+  --sidebar: #081f3e;
+  --sidebar-foreground: #faf9f6;
+  --sidebar-primary: #36f1cd;
+  --sidebar-primary-foreground: #004d9f;
+  --sidebar-accent: #1d4377;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1f3d68;
+  --sidebar-ring: #36f1cd;
+  --ds-ink-heading: #ffffff;
+  --ds-shadow-overlay: 0 8px 24px 0 rgba(0, 0, 0, 0.45);
+  --ds-scrim: rgba(0, 0, 0, 0.6);
+}

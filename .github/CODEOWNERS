@@ -1,0 +1,23 @@
+# Code owners. GitHub asks these people or teams to review changes to the matching files.
+#
+# SETUP (see docs/REPOSITORY-SETUP.md):
+#   1. Create a team, for example @stickearn/design-system-owners, with 2 to 4 senior frontend engineers.
+#   2. Replace OWNERS below with that team.
+#   3. Remove the leading "# " from the lines you want to turn on.
+#   4. In the branch ruleset for main, turn on "Require review from Code Owners".
+#
+# A rule that names a user or team that does not exist is ignored by GitHub and shows an error on this file,
+# so the rules stay commented out until the team exists.
+
+# Everything by default
+# *                         @stickearn/OWNERS
+
+# Tokens and brands: changing a token name or value affects every product
+# /packages/tokens/         @stickearn/OWNERS
+# /docs/brand/              @stickearn/OWNERS
+
+# Public API and release setup
+# /packages/ui/src/components/   @stickearn/OWNERS
+# /.changeset/              @stickearn/OWNERS
+# /.github/                 @stickearn/OWNERS
+# /scripts/                 @stickearn/OWNERS

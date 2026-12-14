@@ -1,0 +1,70 @@
+name: Release
+
+# Publishes @stickearn/ui and @stickearn/tokens to public npm with Changesets.
+#
+# INACTIVE until the repository variable RELEASE_ENABLED is set to "true".
+# Do not turn it on before the Phase 2 checklist in docs/RELEASING.md is done
+# (library build, publishable package.json, npm org, token).
+#
+# This is the only workflow that uses a secret. It runs on main only, and the
+# "npm-release" environment should require a reviewer before the job starts.
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  release:
+    name: Version PR or publish
+    if: ${{ vars.RELEASE_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: npm-release
+    permissions:
+      contents: write # push the version commit and tags
+      pull-requests: write # open the "Version Packages" pull request
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Never publish something that does not pass the normal checks.
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      # With pending changesets this opens or updates the "Version Packages" pull request.
+      # When that pull request is merged there are no pending changesets, and this step runs `pnpm release`.
+      - name: Version pull request or publish
+        uses: changesets/action@v1
+        with:
+          version: pnpm version-packages
+          publish: pnpm release
+          commit: "chore: version packages"
+          title: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # npm provenance only works when the GitHub repository is public.
+          # This repository is private, so it stays off. If the repository becomes public,
+          # add `id-token: write` to the permissions above and set NPM_CONFIG_PROVENANCE to "true".

@@ -1,0 +1,39 @@
+{
+  "$comment": "What every brand must provide, as data. `pnpm check:brands` reads this file and token-classification.json. Rules and reasons: docs/BRANDS.md.",
+  "required": {
+    "light": ["semantic-color", "axis-font", "axis-radius", "axis-density"],
+    "dark": ["semantic-color"]
+  },
+  "minimumRatio": {
+    "text": 4.5,
+    "control": 3
+  },
+  "contrast": [
+    { "kind": "text", "fg": "--foreground", "on": ["--background", "--card", "--popover", "--muted"] },
+    { "kind": "text", "fg": "--card-foreground", "on": ["--card"] },
+    { "kind": "text", "fg": "--popover-foreground", "on": ["--popover"] },
+    { "kind": "text", "fg": "--muted-foreground", "on": ["--background", "--card", "--muted"] },
+    { "kind": "text", "fg": "--ds-ink-heading", "on": ["--background", "--card"] },
+    { "kind": "text", "fg": "--ds-link", "on": ["--background", "--card"] },
+    { "kind": "text", "fg": "--primary-foreground", "on": ["--primary", "--ds-primary-hover"] },
+    { "kind": "text", "fg": "--secondary-foreground", "on": ["--secondary"] },
+    { "kind": "text", "fg": "--accent-foreground", "on": ["--accent"] },
+    { "kind": "text", "fg": "--destructive-foreground", "on": ["--destructive"] },
+    { "kind": "text", "fg": "--sidebar-foreground", "on": ["--sidebar"] },
+    { "kind": "text", "fg": "--sidebar-primary-foreground", "on": ["--sidebar-primary"] },
+    { "kind": "text", "fg": "--sidebar-accent-foreground", "on": ["--sidebar-accent"] },
+    { "kind": "text", "fg": "--ds-ink-on-brand", "on": ["--ds-surface-brand"] },
+    { "kind": "text", "fg": "--ds-ink-on-brand-accent", "on": ["--ds-surface-brand"] },
+    { "kind": "text", "fg": "--ds-ink-on-accent", "on": ["--ds-surface-accent"] },
+    { "kind": "text", "fg": "--ds-success-text", "on": ["--ds-success-surface", "--background", "--card"] },
+    { "kind": "text", "fg": "--ds-warning-text", "on": ["--ds-warning-surface", "--background", "--card"] },
+    { "kind": "text", "fg": "--ds-danger-text", "on": ["--ds-danger-surface", "--background", "--card"] },
+    { "kind": "text", "fg": "--ds-info-text", "on": ["--ds-info-surface", "--background", "--card"] },
+    { "kind": "text", "fg": "--ds-syntax-keyword", "on": ["--muted"] },
+    { "kind": "text", "fg": "--ds-syntax-string", "on": ["--muted"] },
+    { "kind": "text", "fg": "--ds-syntax-number", "on": ["--muted"] },
+    { "kind": "text", "fg": "--ds-syntax-comment", "on": ["--muted"] },
+    { "kind": "control", "fg": "--input", "on": ["--background", "--card"] },
+    { "kind": "control", "fg": "--ring", "on": ["--background", "--card"] }
+  ]
+}

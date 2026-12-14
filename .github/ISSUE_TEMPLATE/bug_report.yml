@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in a component, a token or Storybook looks or behaves wrong
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The component, token or Storybook page. Paste the Storybook URL if you have it.
+      placeholder: "Components / Select, or --ring in dark mode"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you see, and what you expected to see. Add a screenshot or a short recording.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where does it show up?
+      multiple: true
+      options:
+        - Light mode
+        - Dark mode
+        - Keyboard only
+        - Screen reader
+        - Mobile width
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser and version of the library
+      placeholder: "Chrome 140, @stickearn/ui 0.3.1 (or 'Storybook on main')"

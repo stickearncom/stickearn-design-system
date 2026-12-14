@@ -1,0 +1,10 @@
+/* Source of the precompiled stylesheet (dist/styles.css). Built by `pnpm build`, then scoped by scripts/scope-css.mjs. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@import "@stickearn/tokens/theme.css";
+@import "@stickearn/tokens/brands/playlog/brand.css";
+
+@custom-variant dark (&:is(.dark *));
+@source "../**/*.{ts,tsx}";

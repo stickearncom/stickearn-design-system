@@ -1,0 +1,59 @@
+name: CI
+
+# Lint, typecheck and build on every pull request and on pushes to main.
+# No secrets, tokens or deploy steps.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, typecheck, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm version comes from the `packageManager` field in package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22 # satisfies engines.node (>=20.19.0)
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Also runs the type-token check (scripts/check-type-tokens.mjs), the hardcoded-value check
+      # (scripts/check-hardcoded-values.mjs), the token-classification check
+      # (scripts/check-token-classification.mjs), the brand check (scripts/check-brands.mjs) and the Remix import block (ESLint).
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      # Builds the playground and the static Storybook (apps/storybook/storybook-static).
+      - name: Build
+        run: pnpm build
+
+      # Packs both packages and checks the files inside (no test brand, no secrets, no internal hosts, all exports built).
+      - name: Check packages
+        run: pnpm check:package
+
+      - name: Upload Storybook
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+          retention-days: 14

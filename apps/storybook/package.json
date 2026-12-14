@@ -1,0 +1,41 @@
+{
+  "name": "@stickearn/storybook",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Storybook for the Stickearn React design system: foundations, components, AI elements and guides.",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build -o storybook-static",
+    "preview": "pnpm dlx http-server storybook-static -p 6006",
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.{ts,tsx}\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@stickearn/tokens": "workspace:*",
+    "@stickearn/ui": "workspace:*",
+    "react": "^19.3.1",
+    "react-day-picker": "10.0.2",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10",
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/react-vite": "^11.0.5",
+    "@tailwindcss/vite": "^4",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6",
+    "eslint": "^10",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-storybook": "^11.0.5",
+    "globals": "^17",
+    "storybook": "^11.0.5",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8",
+    "vite": "^8"
+  }
+}

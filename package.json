@@ -1,0 +1,36 @@
+{
+  "name": "stickearn-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "storybook": "pnpm --filter @stickearn/storybook dev",
+    "build:storybook": "pnpm --filter @stickearn/storybook build",
+    "lint": "node scripts/check-type-tokens.mjs && node scripts/check-hardcoded-values.mjs && node scripts/check-token-classification.mjs && node scripts/check-brands.mjs && node scripts/check-portals.mjs && turbo lint",
+    "check:type-tokens": "node scripts/check-type-tokens.mjs",
+    "check:hardcoded": "node scripts/check-hardcoded-values.mjs",
+    "check:classification": "node scripts/check-token-classification.mjs",
+    "check:brands": "node scripts/check-brands.mjs",
+    "format": "turbo format",
+    "typecheck": "turbo typecheck",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish",
+    "check:package": "node scripts/check-package.mjs",
+    "check:portals": "node scripts/check-portals.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "turbo": "^2.11.10",
+    "typescript": "~6.0.2"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "description": "Stickearn React design system: multi-brand tokens, shadcn/ui components on Base UI, and Storybook.",
+  "license": "UNLICENSED"
+}
