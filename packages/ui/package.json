@@ -2,7 +2,6 @@
   "name": "@stickearn/ui",
   "version": "0.0.0",
   "type": "module",
-  "private": true,
   "scripts": {
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
@@ -85,5 +84,13 @@
       },
       "./package.json": "./package.json"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stickearncom/stickearn-design-system.git"
+  },
+  "homepage": "https://github.com/stickearncom/stickearn-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/stickearncom/stickearn-design-system/issues"
   }
 }
