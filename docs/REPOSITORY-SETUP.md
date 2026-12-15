@@ -50,6 +50,8 @@ This is what keeps "not everyone can push or merge" true. The package will be pu
 
 ## 6. Deploy Storybook (Phase 2)
 
+**Status (2026-12-15): deployed.** The Pages project is `stickearn-storybook`. It is public on purpose and not behind Cloudflare Access. Crawlers are blocked by `apps/storybook/public/robots.txt`, the `_headers` file (`X-Robots-Tag`) and a robots meta tag in the preview head. Pull request previews are public as well, with the same noindex rules.
+
 Use **Cloudflare Pages with its Git integration**. It needs no secret in GitHub.
 
 1. Cloudflare dashboard → *Workers & Pages* → *Create* → *Pages* → connect the GitHub repository.
@@ -59,7 +61,7 @@ Use **Cloudflare Pages with its Git integration**. It needs no secret in GitHub.
    - Environment variable: `NODE_VERSION` = `22`
    - If the build image uses another pnpm version than the one in `package.json` (11.25.0), set `PNPM_VERSION` and check the first build log. This step was not tested here.
 3. Protect it: *Zero Trust → Access → Applications → Add → Self-hosted*, use the Pages domain, and allow only your company e-mail domain. Free for fewer than 50 users.
-4. Preview deployments for pull requests also need the Access policy, or they stay public.
+4. Preview deployments for pull requests also need the Access policy, or they stay public. *Not applied: the team chose a public site with crawler blocking.*
 
 Limits (free plan): 500 builds a month, 20,000 files per site, 25 MiB per file. The current Storybook is about 400 files and 13 MB.
 

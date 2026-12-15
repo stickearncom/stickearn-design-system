@@ -17,8 +17,8 @@ Steps 1 to 9 are **done and tested on local tarballs**. Steps 10 and 11 need the
 | 7 | Legacy leak test | Passed with limits. See "Legacy test" |
 | 8 | Public-package check | Done. `pnpm check:package`, also in CI |
 | 9 | Release dry run | Done in a copy. Changesets gave both packages `0.1.0`. `pnpm publish --dry-run` passed |
-| 10 | First publish (owner) | Not done. Needs the npm org, 2FA, `NPM_TOKEN`, removing `private: true`, `RELEASE_ENABLED=true` |
-| 11 | Storybook deploy (owner) | Not done. Cloudflare Pages and Access |
+| 10 | First publish (owner) | Done (2026-12-15). `@stickearn/ui` and `@stickearn/tokens` `0.1.1` are on npm with provenance. Publishing uses npm trusted publishing (OIDC), so no `NPM_TOKEN`. `npm-release` has two required reviewers |
+| 11 | Storybook deploy (owner) | Done (2026-12-15). Cloudflare Pages project `stickearn-storybook`, built from `main`. Public by choice, no Cloudflare Access. Crawlers are blocked with `robots.txt`, `X-Robots-Tag: noindex` and a robots meta tag |
 
 ## How the build works
 
