@@ -10,6 +10,8 @@ const config: StorybookConfig = {
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
   framework: "@storybook/react-vite",
   core: { disableTelemetry: true },
+  // robots.txt and _headers (X-Robots-Tag) go to the site root for Cloudflare Pages.
+  staticDirs: ["../public"],
   typescript: {
     reactDocgen: "react-docgen-typescript",
   },
