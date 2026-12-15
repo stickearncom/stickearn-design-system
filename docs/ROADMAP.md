@@ -6,7 +6,7 @@ Where the design system is going, in order. Each phase ends with a test that pas
 |---|---|---|
 | 0. Cleanup | A clean React-only repository with docs and CI | **Done** |
 | 1. Multi-brand | A second product can reuse every component with only a brand file | **Done** (Playlog and a test brand) |
-| 2. Shippable | Other repositories can install the packages from npm | **Built, not published** |
+| 2. Shippable | Other repositories can install the packages from npm | **Published** (`0.1.1`, 2026-12-15) |
 | 3. Agent-ready | POs and PMs can build prototypes with the real components | Planned |
 | 4. First consumer | A real React microfrontend runs on the package | Planned |
 
@@ -29,7 +29,7 @@ Where the design system is going, in order. Each phase ends with a test that pas
    - *Brand values*: the palette, the font family, the radius scale and the spacing scale (density). Examples: `--pl-dark-blue`, `--pl-teal`, the radius values.
    - *Semantic tokens*: the fixed names that components use: `--primary`, `--background`, `--border`, `--ring`, `--radius`, and the `ink`, `surface`, `success`, `warning` and `danger` families. These now use the neutral `--ds-` prefix (for example `--ds-border-width`, `--ds-surface-brand`).
 2. **Rename the shared tokens to a neutral prefix** (`--ds-*`). *Done*, while the version is `0.x`. After the first stable release a rename breaks every product. `tokens.css` (a stale copy of `theme.css`) was deleted at the same time.
-3. **Move Playlog into a brand folder**: `packages/tokens/brands/playlog/`. *Done.* A brand is scoped with `[data-brand="playlog"]` (on `<html>` or on any element), so two brands can be tested side by side in one Storybook. Playlog is also the default when no `data-brand` is set. The radius and font values now come from the brand through `--ds-radius-*` and `--ds-font-*`, so `rounded-*` and `font-*` follow the brand. Density is still not wired (step 7).
+3. **Move Playlog into a brand folder**: `packages/tokens/brands/playlog/`. *Done.* A brand is scoped with `[data-brand="playlog"]` (on `<html>` or on any element), so two brands can be tested side by side in one Storybook. Playlog is also the default when no `data-brand` is set. The radius and font values now come from the brand through `--ds-radius-*` and `--ds-font-*`, so `rounded-*` and `font-*` follow the brand. Density is wired through `--ds-spacing` (see the density paragraph below).
 4. **Write the brand contract**: the list of tokens every brand must define, as data. *Done:* [`brand-contract.json`](../packages/tokens/brand-contract.json) and [BRANDS.md](BRANDS.md).
 5. **Add a brand check** (`pnpm check:brands`) that fails when a brand is missing a token, or when a text or control pair is below WCAG AA (4.5:1 for text, 3:1 for control borders and focus rings). *Done.* Playlog passes. Charts and transparent colours are not checked.
 6. **Add a brand switch to Storybook** next to the light and dark switch. *Done.* The toolbar sets `data-brand` on `<html>`. The page *Foundations / Brands* shows Playlog and the test brand side by side.
@@ -45,10 +45,10 @@ The step-by-step plan is in [PHASE-2.md](PHASE-2.md).
 
 **Why.** Other repositories (microfrontends, new apps) must install the library like any other package.
 
-**Status (2026-12-14): built and tested on local tarballs, not published.**
+**Status (2026-12-15): published to npm as `0.1.1` through trusted publishing. Storybook is on Cloudflare Pages.**
 
 - Done: library build, scoped precompiled CSS, dependency clean-up, fonts inside the tokens package, package check in CI, consume test, Vue + ant-design-vue leak test, release dry run. Details and limits: [PHASE-2.md](PHASE-2.md).
-- Owner steps left: npm org and token, `npm-release` environment, remove `"private": true`, `RELEASE_ENABLED=true`, first release, Storybook on Cloudflare Pages ([RELEASING.md](RELEASING.md), [REPOSITORY-SETUP.md](REPOSITORY-SETUP.md)).
+- Done since: npm trusted publishing and first release, `npm-release` reviewers, Storybook on Cloudflare Pages with crawler blocking. Open: merge or hold Dependabot #3 (`changesets/action` 2), CODEOWNERS team, and optional Cloudflare Access for Storybook ([RELEASING.md](RELEASING.md), [REPOSITORY-SETUP.md](REPOSITORY-SETUP.md)).
 
 **Done when:** a new, empty app installs `@stickearn/ui` and `@stickearn/tokens` **from npm** and renders a Button with the Playlog brand. Local tarballs pass today. The npm install is the last proof.
 

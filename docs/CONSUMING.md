@@ -2,7 +2,7 @@
 
 How an app, or a micro-frontend remote, uses `@stickearn/ui` and `@stickearn/tokens`.
 
-> **Distribution today.** Nothing is published yet. Inside this monorepo, apps use the source files (`workspace:*`). The packages also build into installable form (`pnpm build`, then `pnpm pack`), and that was tested in a fresh app and in a Vue 3 + ant-design-vue page. A separate repository can use them from npm once the owner publishes. See [Using the packages](#using-the-packages-outside-the-monorepo) and [Distribution](#distribution).
+> **Distribution today.** `@stickearn/ui` and `@stickearn/tokens` version `0.1.1` are published on public npm (2026-12-15). Inside this monorepo, apps still use the source files (`workspace:*`). Outside it, install from npm as shown in [Using the packages](#using-the-packages-outside-the-monorepo). A fresh Vite + React app was tested with the npm packages on 2026-12-15. See also [Distribution](#distribution).
 
 ## Inside this monorepo
 
@@ -101,7 +101,7 @@ import { Icon } from "@stickearn/ui/icons/icon"
 - `styles.css` is precompiled and **scoped**: it applies inside `.ds-root` and inside our overlays (dialogs, menus, tooltips). It does not touch the rest of the page. It includes the Playlog brand and its fonts. You do not need Tailwind.
 - Peer dependencies: `react` and `react-dom` 19.
 - Dark mode: the `.dark` class on `<html>` or on a parent of `ds-root`.
-- Types work with `moduleResolution: "bundler"` (or `node16`/`nodenext`). In a Vite app add `"types": ["vite/client"]` so TypeScript accepts the CSS import.
+- Types work with `moduleResolution: "bundler"` (or `node16`/`nodenext`). In a Vite app add `"types": ["vite/client", "node"]` so TypeScript accepts the CSS import, and install `@types/node` as a dev dependency. Vite's own type files use the Node `Buffer` type, so `tsc` fails with `Cannot find name 'Buffer'` without it. Tested with `@types/node` 26.
 - Known limits (generic legacy class names, raw tags, one brand): [PHASE-2.md](PHASE-2.md#limits-known-not-fixed).
 
 ### Other options we looked at
