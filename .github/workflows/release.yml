@@ -59,7 +59,7 @@ jobs:
       # With pending changesets this opens or updates the "Version Packages" pull request.
       # When that pull request is merged there are no pending changesets, and this step runs `pnpm release`.
       - name: Version pull request or publish
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
           version: pnpm version-packages
           publish: pnpm release
