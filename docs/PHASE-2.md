@@ -4,7 +4,7 @@ Goal: a fresh app installs the **packed** packages and renders a component with 
 
 ## Status
 
-Steps 1 to 9 are **done and tested on local tarballs**. Steps 10 and 11 need the owner and accounts. Nothing was published, `"private": true` is still set, and `RELEASE_ENABLED` is off.
+All 11 steps are **done**. Steps 1 to 9 were tested on local tarballs. Steps 10 and 11 were done by the owner on 2026-12-15: `@stickearn/ui` and `@stickearn/tokens` are on public npm (`0.1.1`, then `0.1.2`), and Storybook is on Cloudflare Pages. The Phase 2 goal is met.
 
 | # | Step | Result |
 |---|---|---|
@@ -94,7 +94,7 @@ Setup: a Vue 3.2 page with ant-design-vue 3.2.15 and legacy CSS, plus a React is
 4. Remove `"private": true` from both packages.
 5. Repository variable `RELEASE_ENABLED=true`.
 6. Add a changeset, merge it, merge the "Version Packages" pull request. The workflow publishes.
-7. Starter app installs `@stickearn/ui@0.1.0` from npm (the real consume test).
+7. Starter app installs `@stickearn/ui` and `@stickearn/tokens` from npm and renders a Playlog Button. Done on 2026-12-15 with `0.1.1` in a fresh Vite 8 + React 19 + TypeScript 6 app. Button colour, radius and height matched the brand. Not yet checked: dark mode and other components.
 
 Storybook hosting (step 11) is in [REPOSITORY-SETUP.md](REPOSITORY-SETUP.md).
 
