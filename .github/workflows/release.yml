@@ -31,7 +31,7 @@ jobs:
       pull-requests: write # open the "Version Packages" pull request
       id-token: write # npm trusted publishing (OIDC): no long-lived token needed
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
