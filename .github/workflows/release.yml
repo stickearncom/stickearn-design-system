@@ -61,10 +61,11 @@ jobs:
       - name: Version pull request or publish
         uses: changesets/action@v2
         with:
-          version: pnpm version-packages
-          publish: pnpm release
-          commit: "chore: version packages"
-          title: "chore: version packages"
+          # changesets/action v2 renamed these inputs (v1 names fail the step).
+          version-script: pnpm version-packages
+          publish-script: pnpm release
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # No npm token: npm exchanges the OIDC token for a short-lived publish token.
