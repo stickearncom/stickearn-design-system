@@ -6,7 +6,7 @@ Where the design system is going, in order. Each phase ends with a test that pas
 |---|---|---|
 | 0. Cleanup | A clean React-only repository with docs and CI | **Done** |
 | 1. Multi-brand | A second product can reuse every component with only a brand file | **Done** (Playlog and a test brand) |
-| 2. Shippable | Other repositories can install the packages from npm | **Built, not published** |
+| 2. Shippable | Other repositories can install the packages from npm | **Published** (`0.1.1`, 2026-12-15) |
 | 3. Agent-ready | POs and PMs can build prototypes with the real components | Planned |
 | 4. First consumer | A real React microfrontend runs on the package | Planned |
 
@@ -45,10 +45,10 @@ The step-by-step plan is in [PHASE-2.md](PHASE-2.md).
 
 **Why.** Other repositories (microfrontends, new apps) must install the library like any other package.
 
-**Status (2026-12-14): built and tested on local tarballs, not published.**
+**Status (2026-12-15): published to npm as `0.1.1` through trusted publishing. Storybook is on Cloudflare Pages.**
 
 - Done: library build, scoped precompiled CSS, dependency clean-up, fonts inside the tokens package, package check in CI, consume test, Vue + ant-design-vue leak test, release dry run. Details and limits: [PHASE-2.md](PHASE-2.md).
-- Owner steps left: npm org and token, `npm-release` environment, remove `"private": true`, `RELEASE_ENABLED=true`, first release, Storybook on Cloudflare Pages ([RELEASING.md](RELEASING.md), [REPOSITORY-SETUP.md](REPOSITORY-SETUP.md)).
+- Done since: npm trusted publishing and first release, `npm-release` reviewers, Storybook on Cloudflare Pages with crawler blocking. Open: merge or hold Dependabot #3 (`changesets/action` 2), CODEOWNERS team, and optional Cloudflare Access for Storybook ([RELEASING.md](RELEASING.md), [REPOSITORY-SETUP.md](REPOSITORY-SETUP.md)).
 
 **Done when:** a new, empty app installs `@stickearn/ui` and `@stickearn/tokens` **from npm** and renders a Button with the Playlog brand. Local tarballs pass today. The npm install is the last proof.
 
