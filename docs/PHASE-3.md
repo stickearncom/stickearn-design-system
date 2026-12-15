@@ -19,12 +19,12 @@ POs and PMs build prototypes with AI agents. The agents need to know which compo
 
 A PO ships one screen with an agent, using only the catalog and the starter template, with no engineer edits.
 
-## Open questions (team)
+## Decisions (2026-12-15)
 
-- Which tools must pass: Claude only, or Claude and ChatGPT?
-- Should the catalog ship in the same npm packages, or as a separate `@stickearn/catalog`?
-- Who owns the catalog rules when they change: the design-system owners, or the PM?
-- Is option B (CDN) acceptable from a security and public-package point of view? The packages are public, so no internal host or data may appear in the catalog.
+- **Tools:** the tools the POs use, starting with Claude and GPT. Exact list to confirm with the POs. Each tool gets its own option B test.
+- **Catalog format (proposed, not yet built):** generate one `catalog.json` from the component source (props from TypeScript types, variants from `cva`), and ship it inside `@stickearn/ui`. A separate `@stickearn/catalog` package waits until a second consumer needs it. Load it from jsDelivr (`cdn.jsdelivr.net/npm/@stickearn/ui@<version>/catalog.json`), so tools that can fetch a URL get a pinned version.
+- **Owners:** the design-system owners and the PM own the rules and examples. Frontend owns the generator and keeps the catalog in sync with the code.
+- **Scope and security:** the catalog covers frontend tools and components only. The packages are public, so the catalog holds no internal hosts, data or business logic.
 
 ## Not in Phase 3
 
