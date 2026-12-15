@@ -1,5 +1,13 @@
 # @stickearn/ui
 
+## 0.1.2
+
+### Patch Changes
+
+- 05be876: Release workflow now uses `changesets/action` v2. No change to the library code or its API.
+- Updated dependencies [05be876]
+  - @stickearn/tokens@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes
