@@ -1,5 +1,13 @@
 # @stickearn/ui
 
+## 0.1.1
+
+### Patch Changes
+
+- 9ec729e: Release through npm trusted publishing (OIDC). No API changes.
+- Updated dependencies [9ec729e]
+  - @stickearn/tokens@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes
