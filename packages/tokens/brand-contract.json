@@ -1,5 +1,5 @@
 {
-  "$comment": "What every brand must provide, as data. `pnpm check:brands` reads this file and token-classification.json. Rules and reasons: docs/BRANDS.md.",
+  "$comment": "What every brand must provide, as data. `pnpm check:brands` reads this file and token-classification.json. Rules and reasons: docs/02-design/BRANDS.md.",
   "required": {
     "light": ["semantic-color", "axis-font", "axis-radius", "axis-density"],
     "dark": ["semantic-color"]

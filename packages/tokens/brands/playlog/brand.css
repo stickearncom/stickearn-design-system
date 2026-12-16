@@ -1,8 +1,8 @@
 /* Playlog brand.
  * Everything here is a brand value: palette, colours (light and dark), font, radius, density.
  * Shared names, constants and the type scale are in ../../theme.css.
- * Which token belongs where: ../../token-classification.json (rules: docs/TOKEN-CLASSIFICATION.md).
- * Values as data: ../../tokens.json. Mapping to shadcn names: docs/brand/BRAND.md.
+ * Which token belongs where: ../../token-classification.json (rules: docs/02-design/TOKEN-CLASSIFICATION.md).
+ * Values as data: ../../tokens.json. Mapping to shadcn names: docs/02-design/brand/BRAND.md.
  *
  * Scope: Playlog is the default brand (it applies when no data-brand is set, at zero specificity).
  * Set data-brand="playlog" on <html> or on any element to apply it there. Dark mode uses the .dark class.

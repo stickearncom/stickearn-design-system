@@ -1,7 +1,7 @@
 /* Shared theme: names, constants, Tailwind mapping and base rules. Same for every brand.
  * Brand values (palette, colours, font, radius, density) are in brands/<brand>/brand.css.
  * Import this file and one brand file. Which token belongs where: token-classification.json.
- * Source of truth for values: tokens.json. Mapping rules: docs/brand/BRAND.md.
+ * Source of truth for values: tokens.json. Mapping rules: docs/02-design/brand/BRAND.md.
  */
 
 :root {

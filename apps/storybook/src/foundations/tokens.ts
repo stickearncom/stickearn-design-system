@@ -44,7 +44,7 @@ export function tokenVar(key: string): string {
   return shared in classification.tokens ? shared : `--pl-${key}`
 }
 
-/** The CSS variable that carries a Playlog colour token (see docs/brand/BRAND.md, "shadcn token mapping"). */
+/** The CSS variable that carries a Playlog colour token (see docs/02-design/brand/BRAND.md, "shadcn token mapping"). */
 export function cssVariableFor(key: string): string {
   if (key === "accent") return "--ds-brand-accent"
   const mapped = shadcnMapping[key]

@@ -1,6 +1,6 @@
 # Token classification
 
-This is step 1 of [Phase 1](ROADMAP.md#phase-1-multi-brand). Before we split brand values from shared tokens, every token gets one class. The classes are data, in [`packages/tokens/token-classification.json`](../packages/tokens/token-classification.json). `pnpm check:classification` (part of `pnpm lint`) fails when a token has no class, when an entry points to a token that is set nowhere, or when a token is set in the wrong file. The command also prints the counts, so this page has none.
+This is step 1 of [Phase 1](../01-plan/ROADMAP.md#phase-1-multi-brand). Before we split brand values from shared tokens, every token gets one class. The classes are data, in [`packages/tokens/token-classification.json`](../../packages/tokens/token-classification.json). `pnpm check:classification` (part of `pnpm lint`) fails when a token has no class, when an entry points to a token that is set nowhere, or when a token is set in the wrong file. The command also prints the counts, so this page has none.
 
 ## The classes
 

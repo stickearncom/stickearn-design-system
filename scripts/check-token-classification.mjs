@@ -1,7 +1,7 @@
 // Checks that every token set in packages/tokens is classified in packages/tokens/token-classification.json
 // (palette, semantic colour, axis, constant, ...) and that each one is set in the right file.
 // Why: a brand can only change brand values. A token in the wrong file, or with no class, breaks that.
-// Rules and reasons: docs/TOKEN-CLASSIFICATION.md.
+// Rules and reasons: docs/02-design/TOKEN-CLASSIFICATION.md.
 //
 // Files read:
 //   packages/tokens/theme.css                shared. May set only `constant` and `derived` tokens.

@@ -2,7 +2,7 @@
  * without a component change, and to give Storybook a second brand to switch to.
  * Colours are Playlog's with blues turned to purple and greens to orange (status colours and neutrals unchanged).
  * Font: system serif. Radius: rounder. Density: compact (a spacing step of 0.2rem instead of 0.25rem).
- * Not for production use. Keep it out of the published package (docs/RELEASING.md, Phase 2 checklist).
+ * Not for production use. Keep it out of the published package (docs/05-release/RELEASING.md, Phase 2 checklist).
  */
 
 [data-brand="test"] {

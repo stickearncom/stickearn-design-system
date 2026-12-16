@@ -72,13 +72,13 @@ Any app, even one without React, can take the look from `@stickearn/tokens`:
 
 ## Distribution
 
-**Decision:** publish the built packages to **public npm** under `@stickearn` (see [DECISIONS.md](DECISIONS.md#5-public-npm-private-repository)). The source repository stays private. This happens in Phase 2.
+**Decision:** the built packages are on **public npm** under `@stickearn` (see [DECISIONS.md](../01-plan/DECISIONS.md#5-public-npm-public-repository)). The source repository is public too.
 
 Why public npm: consumers need no token and no registry setup, CI, laptops and agents install the same way, and it is free. The cost is that the compiled UI code is visible, so nothing secret may enter the packages.
 
 ### Using the packages outside the monorepo
 
-Tested with local tarballs. After the first release the install line below works from npm.
+Installing from npm was tested in a fresh Vite app with version `0.1.1` ([PHASE-2](../04-verify/PHASE-2.md)). Current version: `0.1.2`.
 
 ```bash
 pnpm add @stickearn/ui @stickearn/tokens react react-dom
@@ -102,7 +102,7 @@ import { Icon } from "@stickearn/ui/icons/icon"
 - Peer dependencies: `react` and `react-dom` 19.
 - Dark mode: the `.dark` class on `<html>` or on a parent of `ds-root`.
 - Types work with `moduleResolution: "bundler"` (or `node16`/`nodenext`). In a Vite app add `"types": ["vite/client", "node"]` so TypeScript accepts the CSS import, and install `@types/node` as a dev dependency. Vite's own type files use the Node `Buffer` type, so `tsc` fails with `Cannot find name 'Buffer'` without it. Tested with `@types/node` 26.
-- Known limits (generic legacy class names, raw tags, one brand): [PHASE-2.md](PHASE-2.md#limits-known-not-fixed).
+- Known limits (generic legacy class names, raw tags, one brand): [PHASE-2.md](../04-verify/PHASE-2.md#limits-known-not-fixed).
 
 ### Other options we looked at
 
@@ -113,4 +113,4 @@ import { Icon } from "@stickearn/ui/icons/icon"
 | Git dependency | No registry, but every consumer must compile TypeScript from `node_modules` |
 | shadcn registry | Apps own their copy. Fixes do not flow back automatically |
 
-Building the library, versions and releases: [RELEASING.md](RELEASING.md) and [ROADMAP.md](ROADMAP.md#phase-2-shippable).
+Building the library, versions and releases: [RELEASING.md](../05-release/RELEASING.md) and [ROADMAP.md](../01-plan/ROADMAP.md#phase-2-shippable).

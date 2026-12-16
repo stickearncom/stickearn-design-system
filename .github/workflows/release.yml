@@ -2,12 +2,12 @@ name: Release
 
 # Publishes @stickearn/ui and @stickearn/tokens to public npm with Changesets.
 #
-# INACTIVE until the repository variable RELEASE_ENABLED is set to "true".
-# Do not turn it on before the Phase 2 checklist in docs/RELEASING.md is done
-# (library build, publishable package.json, npm org, token).
+# Runs only when the repository variable RELEASE_ENABLED is "true". Do not change that
+# variable, this workflow or the "npm-release" environment without asking.
 #
-# This is the only workflow that uses a secret. It runs on main only, and the
-# "npm-release" environment should require a reviewer before the job starts.
+# Publishing uses npm trusted publishing (OIDC). There is no npm token in this repository.
+# It runs on main only, and the "npm-release" environment requires reviewers before the job starts.
+# The flow is described in docs/05-release/RELEASING.md.
 
 on:
   push:

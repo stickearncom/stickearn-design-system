@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping with the Stickearn design system (Playlog is the first brand). This file is the working agreement. The deeper reference is in `docs/brand/BRAND.md`, `docs/brand/COMPONENT-SPECS.md` and `docs/ARCHITECTURE.md`.
+Thanks for helping with the Stickearn design system (Playlog is the first brand). This file is the working agreement. The deeper reference is in `docs/02-design/brand/BRAND.md`, `docs/02-design/brand/COMPONENT-SPECS.md` and `docs/02-design/ARCHITECTURE.md`.
 
 ## Principles
 
@@ -8,7 +8,7 @@ Thanks for helping with the Stickearn design system (Playlog is the first brand)
 2. **We own the components.** They are copied shadcn source. Edit them directly, but keep the public API (prop and variant names) stable.
 3. **Small, reviewable changes.** Work in batches of three or four components and stop for review.
 4. **Code is the source of truth for tokens and names** until the team agrees to hand off to Figma.
-5. **Do not invent brand values.** If a value is missing from `docs/brand/`, ask.
+5. **Do not invent brand values.** If a value is missing from `docs/02-design/brand/`, ask.
 
 ## Set up
 
@@ -34,7 +34,7 @@ Requirements: Node 20.19 or newer (CI uses 22) and pnpm 11.
 
    `pnpm lint` also fails on a hardcoded colour or fixed size in a component. Use a token. A raw value needs an entry in `scripts/check-hardcoded-values.mjs` with a written reason.
 
-4. If you changed `@stickearn/ui` or `@stickearn/tokens`, add a changeset: `pnpm changeset`. Pick the bump with the table in `docs/RELEASING.md`.
+4. If you changed `@stickearn/ui` or `@stickearn/tokens`, add a changeset: `pnpm changeset`. Pick the bump with the table in `docs/05-release/RELEASING.md`.
 5. Push the branch and open a pull request. The template lists what to check. CI runs the same three checks. `main` is protected: a reviewer must approve (a code owner for tokens and public API).
 
 ## Add a component
@@ -52,15 +52,15 @@ Requirements: Node 20.19 or newer (CI uses 22) and pnpm 11.
 6. Variants use `cva`. Variant and size names match the Figma component property names exactly.
 7. Every component supports: keyboard navigation, a visible focus ring (2px solid `--ring`, 2px offset), a disabled state (40% opacity) and dark mode.
 8. Mark brand-specific changes with a short `// Playlog:` comment so they can be re-applied after a shadcn update.
-9. Add the spec to `docs/brand/COMPONENT-SPECS.md`.
-10. Add a story (see `docs/STORYBOOK.md`).
+9. Add the spec to `docs/02-design/brand/COMPONENT-SPECS.md`.
+10. Add a story (see `docs/03-develop/STORYBOOK.md`).
 
 ## Change or add a token
 
 1. Add or change it in `packages/tokens/tokens.json` and in `brands/playlog/brand.css` (a brand value) or `theme.css` (a constant). Expose it in `@theme inline` in `theme.css`.
-2. Give a new token a class in `packages/tokens/token-classification.json` ([why and which](docs/TOKEN-CLASSIFICATION.md)). Run `pnpm check:type-tokens` if it is a type token.
-3. A brand value must also be set in every brand. `pnpm check:brands` fails if a brand lacks it ([docs/BRANDS.md](docs/BRANDS.md)).
-4. Note it in `docs/brand/BRAND.md`.
+2. Give a new token a class in `packages/tokens/token-classification.json` ([why and which](docs/02-design/TOKEN-CLASSIFICATION.md)). Run `pnpm check:type-tokens` if it is a type token.
+3. A brand value must also be set in every brand. `pnpm check:brands` fails if a brand lacks it ([docs/02-design/BRANDS.md](docs/02-design/BRANDS.md)).
+4. Note it in `docs/02-design/brand/BRAND.md`.
 5. Check the Foundations pages in Storybook. They read the tokens, so the change shows up there.
 
 ## Pull request checklist
@@ -71,7 +71,7 @@ Requirements: Node 20.19 or newer (CI uses 22) and pnpm 11.
 - [ ] Base UI only (no Radix or React Aria)
 - [ ] Public API unchanged, or the change is called out in the PR, Figma and docs
 - [ ] A story covers every variant and state, checked in light and dark, with the keyboard
-- [ ] `docs/brand/*` updated if a token, spec or component changed
+- [ ] `docs/02-design/brand/*` updated if a token, spec or component changed
 - [ ] A changeset is added if a published package changed (`pnpm changeset`)
 - [ ] No secrets, API URLs, internal names or real customer data (the built packages will be public)
 
@@ -84,4 +84,4 @@ Requirements: Node 20.19 or newer (CI uses 22) and pnpm 11.
 - Use a font other than Reddit Sans (Reddit Mono for code, Funnel Display inside logos).
 - Run large changes across many components in one pass. Ask first.
 - Put secrets, API URLs, internal host names or business logic in this repository.
-- Add something that only makes sense for one brand to a shared component. Brand differences belong in the brand layer (see `docs/ARCHITECTURE.md`).
+- Add something that only makes sense for one brand to a shared component. Brand differences belong in the brand layer (see `docs/02-design/ARCHITECTURE.md`).

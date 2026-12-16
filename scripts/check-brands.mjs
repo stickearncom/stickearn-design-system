@@ -1,5 +1,5 @@
 // Checks every brand in packages/tokens/brands/<name>/brand.css against the brand contract
-// (packages/tokens/brand-contract.json). Rules and reasons: docs/BRANDS.md.
+// (packages/tokens/brand-contract.json). Rules and reasons: docs/02-design/BRANDS.md.
 //
 // For each brand it checks:
 //  - scope: the light block uses [data-brand="<name>"], the dark block uses
