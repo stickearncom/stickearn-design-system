@@ -1,5 +1,5 @@
 {
-  "$comment": "Every token set in packages/tokens/theme.css or in a brands/*/brand.css has one class here. `pnpm check:classification` fails if one is missing or stale, or if a token is set in the wrong file. Rules and reasons: docs/TOKEN-CLASSIFICATION.md. An optional `next` field names a planned rename that is not done yet.",
+  "$comment": "Every token set in packages/tokens/theme.css or in a brands/*/brand.css has one class here. `pnpm check:classification` fails if one is missing or stale, or if a token is set in the wrong file. Rules and reasons: docs/02-design/TOKEN-CLASSIFICATION.md. An optional `next` field names a planned rename that is not done yet.",
   "classes": {
     "palette": "Raw brand colours. Name and value belong to one brand. Brand file only. Not used by components.",
     "semantic-color": "Name is shared by all brands. Value is set per brand, in light and dark. Part of the brand contract.",

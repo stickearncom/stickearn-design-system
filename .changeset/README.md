@@ -10,6 +10,6 @@ Pick the packages, pick the bump (`patch`, `minor` or `major`) and write one or 
 
 `@stickearn/ui` and `@stickearn/tokens` share one version number (`fixed` in `config.json`).
 
-How the bump is chosen, and how releases work: [docs/RELEASING.md](../docs/RELEASING.md).
+How the bump is chosen, and how releases work: [docs/05-release/RELEASING.md](../docs/05-release/RELEASING.md).
 
-> Releases are **not active yet**. The packages are still private and source-only. See the activation checklist in `docs/RELEASING.md`.
+> Both packages are published on public npm. A merged changeset leads to a "Version Packages" pull request. Publishing needs a reviewer to approve the `npm-release` environment.

@@ -1,6 +1,6 @@
 # Phase 2: make it shippable
 
-Goal: a fresh app installs the **packed** packages and renders a component with the Playlog brand. Nothing is published until step 10, and only after the owner says go.
+Goal: a fresh app installs the **packed** packages and renders a component with the Playlog brand. This page is the record of how Phase 2 was done and tested. It is not a to-do list. The current release flow is in [RELEASING](../05-release/RELEASING.md).
 
 ## Status
 
@@ -84,20 +84,20 @@ Setup: a Vue 3.2 page with ant-design-vue 3.2.15 and legacy CSS, plus a React is
 |---|---|
 | `@stickearn/tokens` | `files`, `sideEffects`, `publishConfig`, a `tsc` build, README and LICENSE |
 | `@stickearn/ui` | `peerDependencies`, trimmed `dependencies`, `files`, `sideEffects`, `publishConfig`, build script, README and LICENSE |
-| Both | `"license": "SEE LICENSE IN LICENSE"`. `private` is **still true** |
+| Both | `"license": "SEE LICENSE IN LICENSE"`. `"private": true` was removed before the first publish |
 
-## Before the first publish (owner)
+## How the first publish was done (2026-12-15)
 
-1. `repository`, `homepage` and `bugs` in both `package.json` files (they need the real GitHub URL).
-2. npm: create the `@stickearn` org, turn on 2FA, create an automation token.
-3. GitHub: the `npm-release` environment with `NPM_TOKEN` and a required reviewer.
-4. Remove `"private": true` from both packages.
-5. Repository variable `RELEASE_ENABLED=true`.
-6. Add a changeset, merge it, merge the "Version Packages" pull request. The workflow publishes.
-7. Starter app installs `@stickearn/ui` and `@stickearn/tokens` from npm and renders a Playlog Button. Done on 2026-12-15 with `0.1.1` in a fresh Vite 8 + React 19 + TypeScript 6 app. Button colour, radius and height matched the brand. Not yet checked: dark mode and other components.
+1. `repository`, `homepage` and `bugs` were set in both `package.json` files.
+2. npm: the `@stickearn` organisation was created with two-factor authentication, and each package got a trusted publisher that names this repository and `release.yml`. No npm token was created.
+3. GitHub: the `npm-release` environment with required reviewers.
+4. `"private": true` was removed from both packages.
+5. The repository variable `RELEASE_ENABLED` was set to `true`.
+6. A changeset was merged, then the "Version Packages" pull request. The workflow published `0.1.1` with provenance, and `0.1.2` after it.
+7. A starter app installed `@stickearn/ui` and `@stickearn/tokens` from npm and rendered a Playlog Button. Done with `0.1.1` in a fresh Vite 8 + React 19 + TypeScript 6 app. Button colour, radius and height matched the brand. Not checked: dark mode and other components.
 
-Storybook hosting (step 11) is in [REPOSITORY-SETUP.md](REPOSITORY-SETUP.md).
+Storybook hosting (step 11) is in [REPOSITORY-SETUP.md](../06-operate/REPOSITORY-SETUP.md).
 
 ## Not in Phase 2
 
-Component catalog, agent rules, starter template and the option B test are Phase 3. The first real consumer (Insight) is Phase 4.
+Agent rules, the starter and the component catalog are Phase 3 ([PHASE-3](../01-plan/PHASE-3.md)). The first real consumer (Insight) is Phase 4.

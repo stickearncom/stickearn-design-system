@@ -22,7 +22,7 @@ pnpm build:storybook    # static site in apps/storybook/storybook-static
 ## Toolbar and add-ons
 
 - **Theme** (toolbar): switches light and dark by toggling the `.dark` class on `<html>`, the same switch the apps use.
-- **Brand** (toolbar): Playlog or the Test demo brand. It sets `data-brand` on `<html>`. The page *Foundations / Brands* shows both side by side ([BRANDS.md](BRANDS.md)).
+- **Brand** (toolbar): Playlog or the Test demo brand. It sets `data-brand` on `<html>`. The page *Foundations / Brands* shows both side by side ([BRANDS.md](../02-design/BRANDS.md)).
 - **Accessibility** panel (`@storybook/addon-a11y`): axe checks on the open story. The setting is `test: "todo"`, so violations show as warnings and do not fail the build. Change it to `"error"` when the library is clean.
 - **Controls** and **Docs**: every story tagged `autodocs` gets a docs page with a props table.
 

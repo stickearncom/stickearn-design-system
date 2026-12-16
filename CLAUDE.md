@@ -12,14 +12,14 @@ A shared UI library for the Stickearn front-end team, built on shadcn/ui. Playlo
 
 ## Brand source files
 
-All brand values live in `docs/brand/`. Read them before changing any styling.
+All brand values live in `docs/02-design/brand/`. Read them before changing any styling.
 
-- `docs/brand/BRAND.md`: brand rules, shadcn token mapping, component scope. Read this first.
+- `docs/02-design/brand/BRAND.md`: brand rules, shadcn token mapping, component scope. Read this first.
 - `packages/tokens/theme.css`: the shared part. Constants, the derived token, `@theme inline` (Tailwind names, type scale) and base rules. Same for every brand.
 - `packages/tokens/brands/playlog/brand.css`: the Playlog brand. Palette, light and `.dark` colours, font, radius, density, font faces. Scoped by `data-brand="playlog"` (Playlog is also the default). `packages/ui` imports both files.
 - `packages/tokens/brands/test/brand.css`: a demo brand (another colour, font, radius, density) that proves the mechanism and powers the Storybook brand switch. Not for production. Do not publish it.
 - `packages/tokens/tokens.json`: the same values as data. Use it when creating Figma variables.
-- `docs/brand/COMPONENT-SPECS.md`: sizes, colors and states for each in-scope component. Check it before asking a brand question. For parts it doesn’t cover (extra sizes, popups), extrapolate on the 4px grid with tokens and note the choice.
+- `docs/02-design/brand/COMPONENT-SPECS.md`: sizes, colors and states for each in-scope component. Check it before asking a brand question. For parts it doesn’t cover (extra sizes, popups), extrapolate on the 4px grid with tokens and note the choice.
 
 Do not invent brand values. If a value is missing, ask.
 
@@ -43,10 +43,10 @@ Do not invent brand values. If a value is missing, ask.
 
 ## Token rules
 
-- The shadcn variable names stay as they are. Playlog values are assigned to them using the mapping table in `docs/brand/BRAND.md`. Important: shadcn's `--accent` is the hover fill (Playlog `surface-hover`), not Playlog Green. Playlog Green is `--ds-brand-accent`.
+- The shadcn variable names stay as they are. Playlog values are assigned to them using the mapping table in `docs/02-design/brand/BRAND.md`. Important: shadcn's `--accent` is the hover fill (Playlog `surface-hover`), not Playlog Green. Playlog Green is `--ds-brand-accent`.
 - Shared tokens with no shadcn equivalent are prefixed `--ds-` and exposed to Tailwind without the prefix (`bg-surface-brand`, `text-ink-heading`, `bg-success-surface`, `text-danger-text`).
 - Components use semantic tokens only, never the raw palette (`--pl-dark-blue` and similar).
-- Adding a token: add it to `tokens.json`; set its value in `brands/playlog/brand.css` (a brand value) or in `theme.css` (a `constant` or `derived` token); expose it in `@theme inline` (in `theme.css`); give it a class in `packages/tokens/token-classification.json` (`pnpm check:classification` fails without one, and `pnpm check:brands` fails if a brand does not set it; the classes are in `docs/TOKEN-CLASSIFICATION.md`), and note it in `docs/brand/BRAND.md`.
+- Adding a token: add it to `tokens.json`; set its value in `brands/playlog/brand.css` (a brand value) or in `theme.css` (a `constant` or `derived` token); expose it in `@theme inline` (in `theme.css`); give it a class in `packages/tokens/token-classification.json` (`pnpm check:classification` fails without one, and `pnpm check:brands` fails if a brand does not set it; the classes are in `docs/02-design/TOKEN-CLASSIFICATION.md`), and note it in `docs/02-design/brand/BRAND.md`.
 - Dark mode uses the `.dark` class.
 - Do not build token names from strings in code (`var(--ds-${name})`). A rename cannot find them. In Foundations stories use `tokenVar()` from `foundations/tokens.ts`.
 
@@ -67,7 +67,7 @@ The design team designs in Figma. This repository is frontend only: there is no 
 
 ## Workflow
 
-1. Put the font files in the app's `apps/web/public/fonts/` folder (names are listed at the end of `docs/brand/BRAND.md`).
+1. Put the font files in the app's `apps/web/public/fonts/` folder (names are listed at the end of `docs/02-design/brand/BRAND.md`).
 2. Import `@stickearn/tokens/theme.css` and a brand file (`@stickearn/tokens/brands/playlog/brand.css`) in the library's global stylesheet. Check the app in light and dark.
 3. Customize core components: Button, Input, Card, Badge.
 4. Review in the playground: every variant and state, light and dark.
@@ -87,7 +87,7 @@ The design team designs in Figma. This repository is frontend only: there is no 
 
 ## Storybook
 
-- Run: `pnpm storybook` (port 6006). Build: `pnpm build:storybook`. Guide: `docs/STORYBOOK.md`.
+- Run: `pnpm storybook` (port 6006). Build: `pnpm build:storybook`. Guide: `docs/03-develop/STORYBOOK.md`.
 - Every new component, and every new variant or state, needs a story in `apps/storybook/src/components` (or `charts`, `ai-elements`, `examples`) in the same change. Show all variants, sizes and states, including disabled and invalid.
 - Story rules: tokens only, `Icon` only, fixed sample data, no custom theme wrappers (the preview decorator sets light and dark).
 - Foundations pages (`src/foundations`) read `tokens.json`, `token-classification.json` and `theme.css`. After a token change, check them. Do not copy token values into a story.
@@ -96,22 +96,22 @@ The design team designs in Figma. This repository is frontend only: there is no 
 
 ## Distribution and releases
 
-The packages have a library build (`pnpm build`) but are not published and still private. Apps inside this monorepo use `workspace:*` and the source files. The decision is to publish to **public npm** under `@stickearn` (`docs/DECISIONS.md`, `docs/RELEASING.md`, `docs/PHASE-2.md`).
+The packages are published on **public npm** under `@stickearn`, with npm trusted publishing (OIDC, no npm token). Apps inside this monorepo use `workspace:*` and the source files (`docs/01-plan/DECISIONS.md`, `docs/05-release/RELEASING.md`).
 
-- Do not publish, do not remove `"private": true` and do not set `RELEASE_ENABLED` without asking.
+- Do not publish, do not change the release workflow, the `npm-release` environment or `RELEASE_ENABLED`, and never approve a release, without asking.
 - Every `Portal` in `packages/ui` needs `data-slot="<name>-portal"` (the published CSS is scoped to it; `pnpm lint` checks this). Never use absolute `/fonts/...` URLs: brand fonts live next to the brand CSS.
 - `pnpm check:package` packs both packages and checks the files (no test brand, no secrets, no internal hosts, every export built). Run it after `pnpm build`.
 - When you change `packages/ui` or `packages/tokens`, add a changeset (`pnpm changeset`). A token, prop or variant rename is a **major** change: do not do it without asking.
-- The built packages will be public. Never put secrets, API URLs, internal host names, real customer data or business logic in this repository, in stories, or in the playground. Use fake sample data.
+- The built packages and this repository are public. Never put secrets, API URLs, internal host names, real customer data or business logic in this repository, in stories, or in the playground. Use fake sample data.
 
 ## Multi-brand rules (Phase 1 is done)
 
 - Do not put anything Playlog-specific into a shared component. Colour, font, radius and density belong to the brand layer.
 - Components use semantic tokens only. They never reference the Playlog palette (`--pl-dark-blue` and similar).
-- Shared tokens use `--ds-`. `--pl-` is only for the Playlog palette and Playlog-only tokens (see `docs/TOKEN-CLASSIFICATION.md`). Do not add a `--pl-` token for a shared concern.
+- Shared tokens use `--ds-`. `--pl-` is only for the Playlog palette and Playlog-only tokens (see `docs/02-design/TOKEN-CLASSIFICATION.md`). Do not add a `--pl-` token for a shared concern.
 - Density comes from `--ds-spacing`: use Tailwind spacing utilities (`h-10`, `p-4`, `gap-2`) so a brand can scale them. Do not hardcode fixed sizes. Type sizes do not scale with density.
 
-Roadmap and decisions: `docs/ROADMAP.md`, `docs/DECISIONS.md`. How POs prototype with agents: `docs/PROTOTYPING.md`.
+Roadmap and decisions: `docs/01-plan/ROADMAP.md`, `docs/01-plan/DECISIONS.md`. How POs prototype with agents: `docs/07-adopt/PROTOTYPING.md`.
 
 ## Do not
 
@@ -121,4 +121,4 @@ Roadmap and decisions: `docs/ROADMAP.md`, `docs/DECISIONS.md`. How POs prototype
 - Do not rename shadcn token variables.
 - Do not use any font other than Reddit Sans (and Funnel Display inside logos).
 - Do not run large changes across many components in one pass. Ask first.
-- Do not put secrets or internal details in this repository (the packages will be public).
+- Do not put secrets or internal details in this repository (the packages and this repository are public).

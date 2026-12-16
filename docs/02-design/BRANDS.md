@@ -10,8 +10,8 @@ Four things: **colour, font, radius, density**. It may not change token names, c
 
 The contract is data, so a check can enforce it:
 
-- [`token-classification.json`](../packages/tokens/token-classification.json) says which tokens are brand values.
-- [`brand-contract.json`](../packages/tokens/brand-contract.json) says which classes a brand must set, and which colour pairs must have enough contrast.
+- [`token-classification.json`](../../packages/tokens/token-classification.json) says which tokens are brand values.
+- [`brand-contract.json`](../../packages/tokens/brand-contract.json) says which classes a brand must set, and which colour pairs must have enough contrast.
 
 A brand must set:
 
@@ -50,8 +50,8 @@ Run `pnpm check:brands --list` to see every pair, closest to its limit first. To
 - **Side by side:** *Foundations / Brands* shows the same components under `data-brand="playlog"` and `data-brand="test"`.
 - **Overlays:** dialogs, menus and tooltips render at the end of the page, outside a nested `data-brand` element, so they follow the page brand and not the panel. Test overlays with the toolbar switch.
 - **The Foundations pages** read `tokens.json`, which holds the Playlog values only. Under the Test brand they still show Playlog numbers.
-- **Kept out of the npm package.** `@stickearn/tokens` lists `brands/playlog` only in `files`, and `pnpm check:package` fails if another brand is packed. The published `@stickearn/ui/styles.css` contains the Playlog brand only. A second product brand needs its own scoped stylesheet (see [PHASE-2.md](PHASE-2.md#limits-known-not-fixed)).
+- **Kept out of the npm package.** `@stickearn/tokens` lists `brands/playlog` only in `files`, and `pnpm check:package` fails if another brand is packed. The published `@stickearn/ui/styles.css` contains the Playlog brand only. A second product brand needs its own scoped stylesheet (see [PHASE-2.md](../04-verify/PHASE-2.md#limits-known-not-fixed)).
 
 ## Density
 
-A brand sets `--ds-spacing`. Control heights, padding, gaps and icon sizes follow it, because components use Tailwind spacing utilities. Type sizes, 1 px borders and `max-w-*` containers do not. A brand that sets `--ds-control-height`, `--ds-control-height-sm` and `--ds-icon-size` should keep them consistent with its spacing (the Test brand uses `calc(var(--ds-spacing) * 10)` and so on). Measured results: [ROADMAP.md](ROADMAP.md#phase-1-multi-brand).
+A brand sets `--ds-spacing`. Control heights, padding, gaps and icon sizes follow it, because components use Tailwind spacing utilities. Type sizes, 1 px borders and `max-w-*` containers do not. A brand that sets `--ds-control-height`, `--ds-control-height-sm` and `--ds-icon-size` should keep them consistent with its spacing (the Test brand uses `calc(var(--ds-spacing) * 10)` and so on). Measured results: [ROADMAP.md](../01-plan/ROADMAP.md#phase-1-multi-brand).
