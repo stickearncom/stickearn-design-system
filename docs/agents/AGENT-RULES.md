@@ -37,3 +37,5 @@ Use these rules as the instructions for any AI tool that builds prototypes for P
 - Check that every component, prop and variant you used appears in this file.
 - Check that there is no hex colour, no arbitrary class and no icon import from another library.
 - If you broke one of these rules, say which one and why.
+
+Starter project: `docs/agents/starter/`. Build it with `pnpm build`, then give the agent only the `App` component to change.
